@@ -1,12 +1,55 @@
 {
 	"groups": [
 		{
+			"id": "professional",
+			"label": "Professional Work",
+			"description": "Selected projects from my roles in experimentation, front-end development, and client delivery."
+		},
+		{
 			"id": "bootcamp",
 			"label": "Where It Started",
 			"description": "Selected work from my development journey, from browser games to full-stack applications. These projects were built during the General Assembly Web Development Immersive, where I got my start in web development."
 		}
 	],
 	"projects": [
+		{
+			"title": "Creative CX — A/B Experimentation",
+			"role": "A/B Testing Engineer · Sep 2021 – Jul 2022",
+			"summary": "Delivered client- and server-side A/B tests using React, JavaScript, and Optimizely for leading leisure, travel, retail, and lifestyle brands.",
+			"highlights": [
+				{
+					"client": "David Lloyd",
+					"description": "Implemented tests from Opportunity Audit recommendations on member acquisition journeys, supporting a programme that identified 105 actionable insights and 60 A/B test ideas."
+				},
+				{
+					"client": "Travelodge",
+					"description": "Ran experiments on hotel page information layout, testing how content presentation influenced booking decisions."
+				},
+				{
+					"client": "Velo",
+					"description": "Built subscription and discount tests across different pack sizes to optimise conversion for the tobacco pouch brand."
+				},
+				{
+					"client": "Net-a-Porter",
+					"description": "Delivered a product information page test as part of a full rebrand and redesign rollout."
+				}
+			],
+			"tech": ["React", "JavaScript", "Optimizely", "A/B Testing", "ES6"],
+			"links": [
+				{
+					"label": "David Lloyd case study",
+					"url": "https://www.creative-cx.com/clients/uncovering-optimisation-opportunities-to-help-david-lloyd-drive-new-member-sales-growth/"
+				},
+				{
+					"label": "Team recognition",
+					"url": "https://www.creative-cx.com/creative-cx-named-optimizely-experimentation-partner-of-the-year/"
+				}
+			],
+			"image": "/images/creative-cx-logo.png",
+			"imageAlt": "Creative CX logo",
+			"imageVariant": "logo",
+			"group": "professional"
+		},
 		{
 			"title": "Minesweeper",
 			"summary": "A browser-based recreation of the classic Minesweeper game, built with vanilla JavaScript.",

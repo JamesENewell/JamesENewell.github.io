@@ -1,37 +1,91 @@
 ---
+interface Link {
+	label: string;
+	url: string;
+}
+
+interface Highlight {
+	client: string;
+	description: string;
+}
+
 interface Props {
 	title: string;
 	summary: string;
 	tech: string[];
-	repo: string;
-	demo: string | null;
+	repo?: string | null;
+	demo?: string | null;
+	links?: Link[];
+	highlights?: Highlight[];
+	role?: string;
 	image: string;
 	imageAlt: string;
+	imageVariant?: 'logo' | 'photo';
 	reversed?: boolean;
 }
 
-const { title, summary, tech, repo, demo, image, imageAlt, reversed = false } = Astro.props;
+const {
+	title,
+	summary,
+	tech,
+	repo = null,
+	demo = null,
+	links = [],
+	highlights = [],
+	role,
+	image,
+	imageAlt,
+	imageVariant = 'photo',
+	reversed = false,
+} = Astro.props;
+
+const hasCodeLinks = Boolean(repo);
+const hasExternalLinks = links.length > 0;
 ---
 
 <article class:list={['project-card', { reversed }]}>
 	<div class="project-content">
 		<h3 class="project-title">{title}</h3>
+		{role && <p class="project-role">{role}</p>}
 		<p class="project-summary">{summary}</p>
+		{
+			highlights.length > 0 && (
+				<ul class="project-highlights">
+					{highlights.map((item) => (
+						<li>
+							<strong>{item.client}</strong> — {item.description}
+						</li>
+					))}
+				</ul>
+			)
+		}
 		<ul class="tech-list" aria-label={`Technologies used in ${title}`}>
 			{tech.map((item) => <li>{item}</li>)}
 		</ul>
 		<div class="project-links">
-			<a href={repo} target="_blank" rel="noopener noreferrer">View source</a>
-			{demo ? (
-				<a href={demo} target="_blank" rel="noopener noreferrer">
-					Live demo
-				</a>
-			) : (
-				<span class="demo-offline">Demo offline</span>
-			)}
+			{
+				hasExternalLinks
+					? links.map((link) => (
+							<a href={link.url} target="_blank" rel="noopener noreferrer">
+								{link.label}
+							</a>
+						))
+					: hasCodeLinks && (
+							<>
+								<a href={repo!} target="_blank" rel="noopener noreferrer">View source</a>
+								{demo ? (
+									<a href={demo} target="_blank" rel="noopener noreferrer">
+										Live demo
+									</a>
+								) : (
+									<span class="demo-offline">Demo offline</span>
+								)}
+							</>
+						)
+			}
 		</div>
 	</div>
-	<figure class="project-image">
+	<figure class:list={['project-image', { logo: imageVariant === 'logo' }]}>
 		<img src={image} alt={imageAlt} loading="lazy" width="480" height="320" />
 	</figure>
 </article>
@@ -63,9 +117,34 @@ const { title, summary, tech, repo, demo, image, imageAlt, reversed = false } = 
 		font-size: 1.35rem;
 	}
 
+	.project-role {
+		margin: -0.5rem 0 0.75rem;
+		color: var(--color-accent);
+		font-size: 0.9rem;
+		font-weight: 600;
+	}
+
 	.project-summary {
 		margin: 0 0 1rem;
 		color: var(--color-muted);
+	}
+
+	.project-highlights {
+		margin: 0 0 1.25rem;
+		padding-left: 1.25rem;
+		color: var(--color-muted);
+	}
+
+	.project-highlights li {
+		margin-bottom: 0.5rem;
+	}
+
+	.project-highlights li:last-child {
+		margin-bottom: 0;
+	}
+
+	.project-highlights strong {
+		color: var(--color-text);
 	}
 
 	.tech-list {
@@ -120,6 +199,15 @@ const { title, summary, tech, repo, demo, image, imageAlt, reversed = false } = 
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+	}
+
+	.project-image.logo {
+		background: var(--color-bg);
+	}
+
+	.project-image.logo img {
+		object-fit: contain;
+		padding: 2rem;
 	}
 
 	@media (max-width: 768px) {
