@@ -1,11 +1,11 @@
 {
 	"name": "James Edward Newell",
 	"title": "Front-end Developer",
-	"tagline": "Building responsive, scalable web applications with React, TypeScript, and modern front-end tooling.",
+	"tagline": "Solid fundamentals, wide toolkit — shipping front-end, CMS, CRM, and AI-assisted workflows that hold up in production.",
 	"profileImage": "/images/profile.jpg",
 	"bio": [
-		"I'm a front-end developer currently working as a Frontend Engineer at TheGateWorldwide in London, where I lead client website redesigns, integrate with CMS platforms, and ship production-ready work across WordPress, Umbraco, and Drupal. My path into tech started as a self-taught coder and grew through roles at Sky Creative Agency and Creative CX, building everything from animated web ads to A/B testing implementations in React.",
-		"Before development, I ran my own swim school. With a background in mathematics, science, and business leadership that still shapes how I work today. With clear communication, strong organisation, and a focus on outcomes in cross-functional teams. I thrive in fast-paced environments, keep learning modern technologies, and care about building user experiences that are polished, accessible, and built to scale."
+		"I'm a front-end developer and Frontend Engineer at The Gate Worldwide in London. Day to day that means client websites across WordPress, Umbraco, and Drupal, CRM and email builds, and helping the agency adopt AI tooling — including Assist AI agents, custom workflows, and MCP integrations for the software we use every day. I started as a self-taught coder, then grew through Sky Creative Agency and Creative CX, so I've had to pick up new stacks quickly while staying grounded in the HTML, CSS, and JavaScript fundamentals underneath.",
+		"Before development I ran my own swim school, and a background in mathematics, science, and business leadership still shapes how I work: clear communication, strong organisation, and a focus on outcomes in cross-functional teams. I like problems that stretch me — new CMS platforms, experimentation tooling, AI agents — and I care about shipping experiences that are polished, accessible, and built to last."
 	],
 	"skills": [
 		{
@@ -14,7 +14,11 @@
 		},
 		{
 			"category": "Backend & CMS",
-			"items": ["Node.js", "PHP", ".NET", "WordPress", "Umbraco", "Drupal"]
+			"items": ["Node.js", "PHP", ".NET", "WordPress", "Umbraco", "Drupal", "ACF"]
+		},
+		{
+			"category": "AI & Automation",
+			"items": ["Assist AI", "AI Agents", "MCP", "Workflow Automation"]
 		},
 		{
 			"category": "Cloud & DevOps",

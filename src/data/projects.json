@@ -3,7 +3,7 @@
 		{
 			"id": "professional",
 			"label": "Professional Work",
-			"description": "Selected projects from my roles in experimentation, front-end development, and client delivery."
+			"description": "Client delivery across CMS platforms, experimentation, CRM and email, plus emerging AI tooling — grounded in strong front-end fundamentals."
 		},
 		{
 			"id": "bootcamp",
@@ -12,6 +12,56 @@
 		}
 	],
 	"projects": [
+		{
+			"title": "The Gate Worldwide — Client Web Delivery",
+			"role": "Frontend Engineer · Jul 2022 – Present",
+			"summary": "End-to-end client delivery across WordPress, Umbraco, and Drupal — websites, CRM logic, hybrid emails, and AWS S3 deployments — plus ownership of The Gate’s own site and DevOps ahead of a CMS transition. Represent The Gate within MSQ on Assist AI adoption, building agents and MCP integrations that speed up day-to-day agency workflows. Started at MBAStack before it merged into The Gate Worldwide.",
+			"highlights": [
+				{
+					"client": "Assist AI / MSQ",
+					"description": "One of The Gate’s reps for rolling Assist AI into MSQ agency processes — customising agents and workflows for teammates, and wiring MCP integrations into the tools we use daily."
+				},
+				{
+					"client": "The AA",
+					"description": "CRM front-end work with conditional logic to power customer journeys and campaign flows."
+				},
+				{
+					"client": "Royal Mail",
+					"description": "Complex hybrid HTML emails paired with supporting webpages for campaign and service delivery."
+				},
+				{
+					"client": "British American Tobacco",
+					"description": "Took over a failed static redesign and rebuilt the site properly in WordPress — dynamic cards, pages, and ACF fields so the client could manage content themselves."
+				},
+				{
+					"client": "Hunter Douglas Group",
+					"description": "Multi-brand platform across Thomas Sanderson, Victory Blinds, Kjells Markiser, Markisemannen, and Fasadeprodukter — design updates and new features shipped to Thomas Sanderson first, then cascaded to the other brands in later sprints."
+				},
+				{
+					"client": "Virgin",
+					"description": "CRM-focused front-end delivery during the MBAStack period."
+				},
+				{
+					"client": "Synamedia",
+					"description": "Full website redesign during the MBAStack period before the Gate merger."
+				}
+			],
+			"tech": ["WordPress", "Umbraco", "Drupal", "ACF", "HTML Email", "Assist AI", "MCP", "AWS S3", "Jira"],
+			"links": [
+				{
+					"label": "Agency site",
+					"url": "https://www.thegateworldwide.com/"
+				},
+				{
+					"label": "Assist AI",
+					"url": "https://assistco.ai/"
+				}
+			],
+			"image": "/images/the-gate-logo.png",
+			"imageAlt": "The Gate London logo",
+			"imageVariant": "logo",
+			"group": "professional"
+		},
 		{
 			"title": "Creative CX — A/B Experimentation",
 			"role": "A/B Testing Engineer · Sep 2021 – Jul 2022",
