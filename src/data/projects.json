@@ -126,8 +126,8 @@
 			"tech": ["AngularJS", "Express", "Node.js", "MongoDB", "JWT", "Bulma"],
 			"repo": "https://github.com/JamesENewell/project-3-wdi",
 			"demo": null,
-			"image": "/images/plan-your-night.gif",
-			"imageAlt": "Plan Your Night application demo",
+			"image": "/images/plan-your-night.jpg",
+			"imageAlt": "Plan Your Night application screenshot",
 			"group": "bootcamp"
 		},
 		{

@@ -9,14 +9,15 @@ const { groups, projects } = projectData;
 ---
 
 <BaseLayout title={`${site.name} — ${site.title}`} description={site.tagline}>
+	<a class="skip-link" href="#main-heading">Skip to main content</a>
 	<Navbar />
 
-	<main>
+	<main id="main">
 		<section class="hero section" id="top">
 			<div class="container hero-grid">
 				<div class="hero-content">
 					<p class="eyebrow">{site.title}</p>
-					<h1>{site.name}</h1>
+					<h1 id="main-heading" tabindex="-1">{site.name}</h1>
 					<p class="tagline">{site.tagline}</p>
 					<div class="hero-actions">
 						<a class="button primary" href="#projects">View projects</a>
@@ -29,6 +30,8 @@ const { groups, projects } = projectData;
 						alt="Portrait of James Edward Newell"
 						width="400"
 						height="400"
+						fetchpriority="high"
+						decoding="async"
 					/>
 				</div>
 			</div>

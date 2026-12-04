@@ -45,7 +45,7 @@ const hasExternalLinks = links.length > 0;
 
 <article class:list={['project-card', { reversed }]}>
 	<div class="project-content">
-		<h3 class="project-title">{title}</h3>
+		<h4 class="project-title">{title}</h4>
 		{role && <p class="project-role">{role}</p>}
 		<p class="project-summary">{summary}</p>
 		{
@@ -86,7 +86,7 @@ const hasExternalLinks = links.length > 0;
 		</div>
 	</div>
 	<figure class:list={['project-image', { logo: imageVariant === 'logo' }]}>
-		<img src={image} alt={imageAlt} loading="lazy" width="480" height="320" />
+		<img src={image} alt={imageAlt} loading="lazy" decoding="async" width="480" height="320" />
 	</figure>
 </article>
 

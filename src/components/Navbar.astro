@@ -9,7 +9,7 @@ const navLinks = [
 
 <header class="navbar">
 	<div class="container navbar-inner">
-		<a class="brand" href="#">James Newell</a>
+		<a class="brand" href="#top">James Newell</a>
 		<button
 			class="menu-toggle"
 			type="button"
@@ -17,11 +17,11 @@ const navLinks = [
 			aria-controls="nav-menu"
 			aria-label="Toggle navigation menu"
 		>
-			<span></span>
-			<span></span>
-			<span></span>
+			<span aria-hidden="true"></span>
+			<span aria-hidden="true"></span>
+			<span aria-hidden="true"></span>
 		</button>
-		<nav id="nav-menu" class="nav-menu" aria-label="Main navigation">
+		<nav id="nav-menu" class="nav-menu" aria-label="Primary">
 			<ul>
 				{
 					navLinks.map((link) => (
@@ -38,20 +38,29 @@ const navLinks = [
 <script>
 	const toggle = document.querySelector('.menu-toggle');
 	const menu = document.querySelector('.nav-menu');
+	const main = document.querySelector('main');
+
+	const setMenuOpen = (open) => {
+		toggle?.setAttribute('aria-expanded', String(open));
+		menu?.classList.toggle('is-open', open);
+		toggle?.classList.toggle('is-open', open);
+		main?.toggleAttribute('inert', open);
+	};
 
 	toggle?.addEventListener('click', () => {
 		const expanded = toggle.getAttribute('aria-expanded') === 'true';
-		toggle.setAttribute('aria-expanded', String(!expanded));
-		menu?.classList.toggle('is-open');
-		toggle.classList.toggle('is-open');
+		setMenuOpen(!expanded);
 	});
 
 	document.querySelectorAll('.nav-menu a').forEach((link) => {
-		link.addEventListener('click', () => {
-			toggle?.setAttribute('aria-expanded', 'false');
-			menu?.classList.remove('is-open');
-			toggle?.classList.remove('is-open');
-		});
+		link.addEventListener('click', () => setMenuOpen(false));
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+			setMenuOpen(false);
+			toggle.focus();
+		}
 	});
 </script>
 
